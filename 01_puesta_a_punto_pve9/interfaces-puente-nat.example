@@ -1,0 +1,36 @@
+# Ejemplo de /etc/network/interfaces para Proxmox VE 9 (ifupdown2)
+# Escenario: Hogar avanzado o pequeña oficina (pve01.home.arpa)
+
+auto lo
+iface lo inet loopback
+
+# Ajusta 'nic0' al nombre real de tu tarjeta Ethernet física (comprobar con 'ip -br link')
+iface nic0 inet manual
+
+# Puente principal conectado a la red local de casa u oficina
+auto vmbr0
+iface vmbr0 inet static
+	address 192.168.1.15/24
+	gateway 192.168.1.1
+	bridge-ports nic0
+	bridge-stp off
+	bridge-fd 0
+	bridge-vlan-aware yes
+	bridge-vids 2-4094
+#Red LAN Principal
+
+# Puente interno aislado de laboratorio y servicios con salida NAT
+auto vmbr1
+iface vmbr1 inet static
+	address 10.10.10.1/24
+	bridge-ports none
+	bridge-stp off
+	bridge-fd 0
+	bridge-vlan-aware yes
+	bridge-vids 2-4094
+	post-up   echo 1 > /proc/sys/net/ipv4/ip_forward
+	post-up   iptables -t nat -A POSTROUTING -s '10.10.10.0/24' -o vmbr0 -j MASQUERADE
+	post-down iptables -t nat -D POSTROUTING -s '10.10.10.0/24' -o vmbr0 -j MASQUERADE
+#Red Interna Aislada con NAT
+
+source /etc/network/interfaces.d/*

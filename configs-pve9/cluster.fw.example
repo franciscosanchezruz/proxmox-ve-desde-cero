@@ -1,0 +1,8 @@
+[OPTIONS]
+enable: 0
+
+[group sg-servidor-web]
+IN ACCEPT -p tcp -dport 22 -log nolog # Acceso SSH administracion
+IN ACCEPT -p tcp -dport 80 -log nolog # Trafico web HTTP
+IN ACCEPT -p tcp -dport 443 -log nolog # Trafico web HTTPS
+IN ACCEPT -p icmp -log nolog # Diagnostico ping

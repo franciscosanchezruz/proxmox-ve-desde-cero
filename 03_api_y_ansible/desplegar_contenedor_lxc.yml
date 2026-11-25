@@ -1,0 +1,43 @@
+---
+# Receta Ansible para desplegar un contenedor LXC sin privilegios en Proxmox VE 9
+# Requiere: ansible-galaxy collection install community.general
+# Ejecución:
+#   export PVE_TOKEN_SECRET="tu-secreto-aqui"
+#   ansible-playbook desplegar_contenedor_lxc.yml
+
+- name: Aprovisionar contenedor ligero en Proxmox VE 9
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    pve_api_host: "192.168.1.15"
+    pve_node: "pve01"
+    pve_api_user: "root@pam"
+    pve_token_id: "ansible-token"
+
+  tasks:
+    - name: Crear e iniciar contenedor LXC no privilegiado ct-intranet (ID 210)
+      community.general.proxmox:
+        api_host: "{{ pve_api_host }}"
+        api_user: "{{ pve_api_user }}"
+        api_token_id: "{{ pve_token_id }}"
+        api_token_secret: "{{ lookup('env', 'PVE_TOKEN_SECRET') }}"
+        validate_certs: false
+        node: "{{ pve_node }}"
+        vmid: 210
+        hostname: "ct-intranet"
+        ostemplate: "local:vztmpl/debian-12-standard_12.7-1_amd64.tar.zst"
+        storage: "local-lvm"
+        disk: "local-lvm:8"
+        cores: 1
+        memory: 512
+        swap: 256
+        unprivileged: true
+        features:
+          - nesting=1
+        netif:
+          net0: "name=eth0,bridge=vmbr1,ip=10.10.10.210/24,gw=10.10.10.1"
+        nameserver: "1.1.1.1"
+        onboot: true
+        state: started
