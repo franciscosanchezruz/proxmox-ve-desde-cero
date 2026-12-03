@@ -1,5 +1,5 @@
 ---
-# playbook_laboratorio_pve.yml — Aprovisionamiento declarativo en Proxmox VE 9 con Ansible
+# playbook_laboratorio_pve.yml - Aprovisionamiento declarativo en Proxmox VE 9 con Ansible
 # Requisito previo: export PVE_TOKEN_SECRET="tu-secreto-api-token"
 # Autor: Francisco Sánchez Ruz (Licencia MIT)
 
@@ -17,9 +17,9 @@
         node: "pve01"
         vmid: 210
         hostname: "ct-intranet"
-        ostemplate: "local:vztmpl/debian-12-standard_12.7-1_amd64.tar.zst"
+        ostemplate: "local:vztmpl/debian-13-standard_13.6-1_amd64.tar.zst"
         storage: "local-lvm"
-        disk: "local-lvm:8"
+        disk: 8
         cores: 1
         memory: 512
         unprivileged: true

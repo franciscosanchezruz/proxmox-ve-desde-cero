@@ -27,9 +27,9 @@
         node: "{{ pve_node }}"
         vmid: 210
         hostname: "ct-intranet"
-        ostemplate: "local:vztmpl/debian-12-standard_12.7-1_amd64.tar.zst"
+        ostemplate: "local:vztmpl/debian-13-standard_13.6-1_amd64.tar.zst"
         storage: "local-lvm"
-        disk: "local-lvm:8"
+        disk: 8
         cores: 1
         memory: 512
         swap: 256
